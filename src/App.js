@@ -47,7 +47,7 @@ function App() {
       <h1>📋 Liste des tâches</h1>
       <input
         type="text"
-        placeholder="🔍 Rechercher une tâche..."
+        placeholder=" Rechercher une tâche..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
