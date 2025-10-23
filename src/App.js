@@ -6,14 +6,14 @@ function App() {
   const [todos, setTodos] = useState([]);
   const [search, setSearch] = useState("");
 
-  // جلب المهام من API
+
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/todos?userId=1")
       .then(res => res.json())
-      .then(data => setTodos(data.slice(0, 10))); // نعرض فقط 10 مهام
+      .then(data => setTodos(data.slice(0, 10))); 
   }, []);
 
-  // إضافة مهمة جديدة
+  
   const addTodo = (title) => {
     const newTodo = {
       id: Date.now(),
@@ -23,7 +23,7 @@ function App() {
     setTodos([newTodo, ...todos]);
   };
 
-  // تعديل حالة المهمة
+ 
   const toggleTodo = (id) => {
     setTodos(
       todos.map(todo =>
@@ -32,12 +32,12 @@ function App() {
     );
   };
 
-  // حذف مهمة
+ 
   const deleteTodo = (id) => {
     setTodos(todos.filter(todo => todo.id !== id));
   };
 
-  // البحث
+
   const filteredTodos = todos.filter(todo =>
     todo.title.toLowerCase().includes(search.toLowerCase())
   );
